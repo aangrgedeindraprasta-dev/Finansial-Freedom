@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financial Freedom Engine V3.0</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            /* Latar belakang cerah dengan gradasi biru muda (Kestabilan) */
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            color: #333333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        .container {
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(13, 71, 161, 0.15);
+            width: 100%;
+            max-width: 550px;
+            border-top: 6px solid #1976d2; /* Aksen Biru Bank */
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* Animasi Impian & Stabilitas */
+        .hero-animation {
+            text-align: center;
+            font-size: 40px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+        .hero-animation span {
+            display: inline-block;
+            animation: float 3s ease-in-out infinite;
+        }
+        .hero-animation span:nth-child(2) { animation-delay: 0.5s; }
+        .hero-animation span:nth-child(3) { animation-delay: 1s; }
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        h2 {
+            text-align: center;
+            color: #1565c0; /* Biru Tua Premium */
+            margin-top: 0;
+            margin-bottom: 5px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+        p.subtitle {
+            text-align: center;
+            color: #666666;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+        .input-group {
+            margin-bottom: 22px;
+            background-color: #f8faff; /* Biru sangat pudar untuk form */
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid #e3e8f0;
+        }
+        label {
+            display: block;
+            margin-bottom: 4px;
+            font-size: 15px;
+            color: #0d47a1;
+            font-weight: 600;
+        }
+        .desc {
+            display: block;
+            font-size: 12.5px;
+            color: #555555;
+            margin-bottom: 10px;
+            line-height: 1.5;
+        }
+        input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #bbdefb;
+            border-radius: 8px;
+            background-color: #ffffff;
+            color: #333333;
+            font-size: 16px;
+            font-weight: 600;
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+        }
+        input:focus {
+            outline: none;
+            border-color: #1976d2;
+            box-shadow: 0 0 0 3px rgba(25, 118, 210, 0.2);
+        }
+        button {
+            width: 100%;
+            padding: 16px;
+            /* Gradasi Biru untuk tombol (Terlihat bisa dipercaya) */
+            background: linear-gradient(135deg, #1e88e5 0%, #1565c0 100%);
+            color: #ffffff;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s transform, 0.3s box-shadow;
+            margin-top: 10px;
+            letter-spacing: 1px;
+            box-shadow: 0 5px 15px rgba(21, 101, 192, 0.3);
+        }
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(21, 101, 192, 0.4);
+        }
+        .result-box {
+            margin-top: 30px;
+            padding: 25px;
+            background: linear-gradient(135deg, #ffffff 0%, #f1f6fc 100%);
+            border-radius: 16px;
+            border: 2px solid #bbdefb;
+            display: none; 
+            text-align: center;
+        }
+        .result-item {
+            margin-bottom: 20px;
+        }
+        .result-item:last-child {
+            margin-bottom: 0;
+            padding-top: 15px;
+            border-top: 2px dashed #bbdefb;
+        }
+        .result-title {
+            font-size: 13px;
+            color: #555555;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+        .result-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #333333;
+        }
+        .highlight {
+            color: #1565c0;
+            font-size: 36px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="hero-animation">
+        <span>🏠</span> <span>📈</span> <span>🌴</span> </div>
+    
+    <h2>Financial Freedom Engine</h2>
+    <p class="subtitle">Bangun stabilitas masa depan dengan presisi matematika.</p>
+
+    <div class="input-group">
+        <label>Usia Anda Sekarang</label>
+        <span class="desc">Titik awal garis waktu perhitungan kita saat ini (Waktu = 0).</span>
+        <input type="number" id="usia" placeholder="Misal: 40">
+    </div>
+
+    <div class="input-group">
+        <label>Modal Investasi Saat Ini (Rp)</label>
+        <span class="desc">"Uang Bibit" (Present Value) yang sudah ada di tabungan/aset Anda saat ini. Semakin besar bibitnya, semakin cepat bunganya tumbuh berlipat ganda.</span>
+        <input type="text" id="modal" placeholder="Misal: 50.000.000" onkeyup="formatRupiah(this)">
+    </div>
+
+    <div class="input-group">
+        <label>Kemampuan Nabung Bulanan (Rp)</label>
+        <span class="desc">Setoran rutin (Anuitas) untuk memperbesar efek gulungan bola salju investasi.</span>
+        <input type="text" id="nabung" placeholder="Misal: 3.000.000" onkeyup="formatRupiah(this)">
+    </div>
+
+    <div class="input-group">
+        <label>Target Pengeluaran Saat Pensiun (Rp/Bln)</label>
+        <span class="desc">Biaya hidup idaman saat Anda sudah tidak bekerja. Ini akan menentukan "Garis Finish" Anda.</span>
+        <input type="text" id="pengeluaran" placeholder="Misal: 10.000.000" onkeyup="formatRupiah(this)">
+    </div>
+
+    <button onclick="hitungPensiun()">ANALISIS MASA DEPAN SAYA</button>
+
+    <div class="result-box" id="resultBox">
+        <div class="result-item">
+            <div class="result-title">Target Garis Finish (Aturan x300)</div>
+            <div class="result-value" id="resTarget">Rp 0</div>
+            <span class="desc" style="font-size: 11.5px; margin-top: 6px;">Uang yang harus terkumpul agar bunganya cukup menutupi biaya hidup Anda.</span>
+        </div>
+        <div class="result-item">
+            <div class="result-title">Estimasi Waktu Perjalanan</div>
+            <div class="result-value" style="color: #2e7d32;" id="resWaktu">0 Tahun</div>
+        </div>
+        <div class="result-item">
+            <div class="result-title">Anda Akan Mencapai Kebebasan Finansial Di Usia:</div>
+            <div class="result-value highlight" id="resUsia">0</div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function formatRupiah(input) {
+        let angka = input.value.replace(/[^,\d]/g, '').toString();
+        let split = angka.split(',');
+        let sisa = split[0].length % 3;
+        let rupiah = split[0].substr(0, sisa);
+        let ribuan = split[0].substr(sisa).match(/\d{3}/gi);
+
+        if (ribuan) {
+            let separator = sisa ? '.' : '';
+            rupiah += separator + ribuan.join('.');
+        }
+        input.value = rupiah;
+    }
+
+    function parseRupiah(str) {
+        return parseFloat(str.replace(/\./g, '')) || 0;
+    }
+
+    function hitungPensiun() {
+        let usia = parseFloat(document.getElementById('usia').value);
+        let modal = parseRupiah(document.getElementById('modal').value);
+        let pmt = parseRupiah(document.getElementById('nabung').value);
+        let pengeluaran = parseRupiah(document.getElementById('pengeluaran').value);
+
+        if(!usia || !modal || !pmt || !pengeluaran) {
+            alert("Sistem mendeteksi data kosong. Harap lengkapi semua angka.");
+            return;
+        }
+
+        let targetFV = pengeluaran * 300;
+        let annualRate = 0.10; 
+        let r = annualRate / 12; 
+
+        let atas = (targetFV * r) + pmt;
+        let bawah = (modal * r) + pmt;
+        
+        if (atas / bawah <= 0) {
+            alert("Secara matematis, setoran bulanan Anda tidak cukup untuk mengejar inflasi target pengeluaran. Coba naikkan nominal tabungan bulanan!");
+            return;
+        }
+
+        let n_bulan = Math.log(atas / bawah) / Math.log(1 + r);
+        let n_tahun = n_bulan / 12;
+        let usiaPensiun = usia + n_tahun;
+
+        document.getElementById('resTarget').innerText = "Rp " + targetFV.toLocaleString('id-ID');
+        document.getElementById('resWaktu').innerText = n_tahun.toFixed(1) + " Tahun";
+        document.getElementById('resUsia').innerText = usiaPensiun.toFixed(0) + " Tahun";
+        
+        document.getElementById('resultBox').style.display = "block";
+    }
+</script>
+
+</body>
+</html>
